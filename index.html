@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>図解でわかる！化学の電気分解</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* カスタムアニメーションとビーカーのデザイン */
+        .beaker {
+            position: relative;
+            width: 300px;
+            height: 250px;
+            border: 4px solid #cbd5e1;
+            border-top: none;
+            border-radius: 0 0 20px 20px;
+            background: linear-gradient(180deg, rgba(191, 219, 254, 0.2) 0%, rgba(96, 165, 250, 0.4) 100%);
+            margin: 0 auto;
+            overflow: hidden;
+        }
+
+        .electrode {
+            position: absolute;
+            top: 20px;
+            width: 30px;
+            height: 200px;
+            background-color: #475569;
+            border-radius: 5px;
+            transition: all 1s ease;
+        }
+
+        .anode { left: 40px; } /* 陽極 */
+        .cathode { right: 40px; } /* 陰極 */
+
+        .ion {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 14px;
+            color: white;
+            transition: all 2s ease-in-out;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .cu-ion {
+            background-color: #3b82f6; /* 青色: 銅イオン */
+            left: 130px;
+            top: 100px;
+        }
+
+        .cl-ion-1 {
+            background-color: #22c55e; /* 緑色: 塩化物イオン */
+            left: 100px;
+            top: 150px;
+        }
+
+        .cl-ion-2 {
+            background-color: #22c55e;
+            left: 160px;
+            top: 160px;
+        }
+
+        /* アニメーション後の状態クラス */
+        .move-cathode {
+            transform: translate(60px, 30px);
+            background-color: #b45309; /* 銅の析出（赤褐色） */
+            opacity: 0.8;
+        }
+
+        .move-anode-1 {
+            transform: translate(-50px, -50px);
+            background-color: #bbf7d0; /* 塩素ガスの泡 */
+            color: #166534;
+            opacity: 0.7;
+        }
+
+        .move-anode-2 {
+            transform: translate(-110px, -80px);
+            background-color: #bbf7d0;
+            color: #166534;
+            opacity: 0.7;
+        }
+
+        .bubble {
+            position: absolute;
+            bottom: -20px;
+            background-color: rgba(255,255,255,0.6);
+            border-radius: 50%;
+            animation: rise 2s infinite ease-in;
+            opacity: 0;
+        }
+
+        @keyframes rise {
+            0% { transform: translateY(0) scale(1); opacity: 0.8; }
+            100% { transform: translateY(-200px) scale(1.5); opacity: 0; }
+        }
+
+        /* 豆電球と導線 */
+        .circuit {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: -10px;
+        }
+        
+        .wire {
+            height: 4px;
+            width: 100px;
+            background-color: #94a3b8;
+        }
+
+        .battery {
+            padding: 5px 15px;
+            background-color: #1e293b;
+            color: white;
+            font-weight: bold;
+            border-radius: 5px;
+            display: flex;
+            gap: 10px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans leading-relaxed">
+
+    <!-- ヘッダー -->
+    <header class="bg-blue-600 text-white py-12 px-4 shadow-md">
+        <div class="max-w-4xl mx-auto text-center">
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-4 flex justify-center items-center gap-3">
+                <span>⚡</span> 図解でわかる！電気分解
+            </h1>
+            <p class="text-lg md:text-xl text-blue-100">
+                電池の「逆」！電気の力で無理やり化学反応を起こす仕組みをマスターしよう。
+            </p>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto p-4 py-8 space-y-12">
+
+        <!-- 1. 電気分解とは？ -->
+        <section class="bg-white rounded-2xl shadow-sm p-6 md:p-8 border border-slate-200">
+            <h2 class="text-2xl font-bold text-blue-700 border-b-2 border-blue-200 pb-2 mb-4">
+                1. 電気分解ってなに？
+            </h2>
+            <div class="flex flex-col md:flex-row gap-6 items-center">
+                <div class="flex-1">
+                    <p class="mb-4">
+                        電池は「化学反応」を利用して「電気」を取り出しますよね。<strong>電気分解はその逆</strong>です。<br>
+                        外部から「電気（電圧）」をかけることで、自然には起きない「化学反応（酸化・還元）」を強制的に起こす操作のことです。
+                    </p>
+                    <div class="bg-blue-50 p-4 rounded-lg border border-blue-100">
+                        <ul class="list-disc list-inside space-y-2 font-medium">
+                            <li><span class="text-red-600 font-bold">陽極（＋極）：</span> 電池の正極(+)とつないだ電極。<br>→ 電子を奪われる（<strong>酸化反応</strong>が起こる）</li>
+                            <li><span class="text-blue-600 font-bold">陰極（－極）：</span> 電池の負極(-)とつないだ電極。<br>→ 電子を受け取る（<strong>還元反応</strong>が起こる）</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. シミュレーション -->
+        <section class="bg-white rounded-2xl shadow-sm p-6 md:p-8 border border-slate-200">
+            <h2 class="text-2xl font-bold text-blue-700 border-b-2 border-blue-200 pb-2 mb-6 text-center">
+                2. シミュレーション：塩化銅(CuCl₂)水溶液
+            </h2>
+            <p class="text-center mb-6 text-slate-600">
+                「スタート」ボタンを押して、イオンがどちらの電極に引き寄せられるか見てみましょう！
+            </p>
+
+            <!-- 回路図とビーカー -->
+            <div class="relative w-full max-w-md mx-auto">
+                <div class="circuit">
+                    <div class="wire"></div>
+                    <div class="battery">
+                        <span class="text-red-400">＋陽極</span>
+                        <span>電池</span>
+                        <span class="text-blue-400">－陰極</span>
+                    </div>
+                    <div class="wire"></div>
+                </div>
+                
+                <div class="beaker" id="beaker">
+                    <!-- 電極 -->
+                    <div class="electrode anode flex items-end justify-center pb-2 text-white text-xs font-bold bg-slate-600">+</div>
+                    <div class="electrode cathode flex items-end justify-center pb-2 text-white text-xs font-bold bg-slate-600">-</div>
+                    
+                    <!-- イオン -->
+                    <div id="ion-cu" class="ion cu-ion">Cu<sup>2+</sup></div>
+                    <div id="ion-cl1" class="ion cl-ion-1">Cl<sup>-</sup></div>
+                    <div id="ion-cl2" class="ion cl-ion-2">Cl<sup>-</sup></div>
+                </div>
+
+                <!-- 操作ボタン -->
+                <div class="mt-6 flex justify-center gap-4">
+                    <button id="start-btn" onclick="startElectrolysis()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-full shadow-lg transition transform hover:scale-105">
+                        ⚡ 電圧をかける（スタート）
+                    </button>
+                    <button onclick="resetElectrolysis()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold py-3 px-8 rounded-full transition">
+                        リセット
+                    </button>
+                </div>
+
+                <div id="reaction-text" class="mt-6 text-center text-lg font-bold text-slate-700 min-h-[3rem] opacity-0 transition-opacity duration-500">
+                    <!-- 反応結果テキストがここに入ります -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. 反応のルール -->
+        <section class="bg-white rounded-2xl shadow-sm p-6 md:p-8 border border-slate-200">
+            <h2 class="text-2xl font-bold text-blue-700 border-b-2 border-blue-200 pb-2 mb-6">
+                3. 何が発生する？「電気分解のルール」
+            </h2>
+            <p class="mb-4">電気分解のテストで一番重要なのは、「どちらの極で・何が起こるか」を予測することです。以下の優先順位（ルール）を覚えれば完璧です！</p>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- 陰極のルール -->
+                <div class="bg-blue-50 p-5 rounded-xl border-t-4 border-blue-500">
+                    <h3 class="text-xl font-bold text-blue-800 mb-3 flex items-center gap-2">
+                        <span class="bg-blue-500 text-white w-8 h-8 rounded-full flex items-center justify-center">-</span> 陰極のルール
+                    </h3>
+                    <p class="text-sm text-slate-600 mb-3">（電子をもらいたい陽イオンが集まる）</p>
+                    <ol class="list-decimal list-inside space-y-3 font-medium">
+                        <li class="bg-white p-3 rounded shadow-sm">
+                            <span class="text-blue-700">水溶液中に Ag⁺ や Cu²⁺ がいるか？</span><br>
+                            <span class="text-slate-500 text-sm">→ いる場合、それらが金属として析出する。</span><br>
+                            <code class="block mt-1 text-xs bg-slate-100 p-1">Cu²⁺ + 2e⁻ → Cu</code>
+                        </li>
+                        <li class="bg-white p-3 rounded shadow-sm">
+                            <span class="text-blue-700">いない場合（Na⁺やK⁺などの場合）</span><br>
+                            <span class="text-slate-500 text-sm">→ 水(H₂O) または H⁺ が代わりに反応し、<strong>水素(H₂)</strong>が発生。</span><br>
+                            <code class="block mt-1 text-xs bg-slate-100 p-1">2H₂O + 2e⁻ → H₂ + 2OH⁻</code>
+                        </li>
+                    </ol>
+                </div>
+
+                <!-- 陽極のルール -->
+                <div class="bg-red-50 p-5 rounded-xl border-t-4 border-red-500">
+                    <h3 class="text-xl font-bold text-red-800 mb-3 flex items-center gap-2">
+                        <span class="bg-red-500 text-white w-8 h-8 rounded-full flex items-center justify-center">+</span> 陽極のルール
+                    </h3>
+                    <p class="text-sm text-slate-600 mb-3">（電子を奪われたい陰イオンが集まる）</p>
+                    <ol class="list-decimal list-inside space-y-3 font-medium">
+                        <li class="bg-white p-3 rounded shadow-sm">
+                            <span class="text-red-700">電極が Cu や Ag か？ (Pt, C以外)</span><br>
+                            <span class="text-slate-500 text-sm">→ 電極自身が溶ける（イオンになる）。</span><br>
+                            <code class="block mt-1 text-xs bg-slate-100 p-1">Cu → Cu²⁺ + 2e⁻</code>
+                        </li>
+                        <li class="bg-white p-3 rounded shadow-sm">
+                            <span class="text-red-700">水溶液にハロゲン化物イオン(Cl⁻, I⁻等)がいるか？</span><br>
+                            <span class="text-slate-500 text-sm">→ それらが反応し、<strong>ハロゲン単体(Cl₂など)</strong>が発生。</span><br>
+                            <code class="block mt-1 text-xs bg-slate-100 p-1">2Cl⁻ → Cl₂ + 2e⁻</code>
+                        </li>
+                        <li class="bg-white p-3 rounded shadow-sm">
+                            <span class="text-red-700">1も2も当てはまらない場合</span><br>
+                            <span class="text-slate-500 text-sm">→ 水(H₂O) または OH⁻ が反応し、<strong>酸素(O₂)</strong>が発生。</span><br>
+                            <code class="block mt-1 text-xs bg-slate-100 p-1">2H₂O → O₂ + 4H⁺ + 4e⁻</code>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- フッター -->
+    <footer class="bg-slate-800 text-white py-6 text-center">
+        <p class="text-sm text-slate-400">© 2026 化学学習サポート - 電気分解の基本</p>
+    </footer>
+
+    <!-- JavaScript (アニメーション制御) -->
+    <script>
+        let isAnimating = false;
+        let bubbleInterval;
+
+        function startElectrolysis() {
+            if (isAnimating) return;
+            isAnimating = true;
+
+            const btn = document.getElementById('start-btn');
+            btn.classList.add('opacity-50', 'cursor-not-allowed');
+            
+            const cuIon = document.getElementById('ion-cu');
+            const clIon1 = document.getElementById('ion-cl1');
+            const clIon2 = document.getElementById('ion-cl2');
+            const reactionText = document.getElementById('reaction-text');
+            const beaker = document.getElementById('beaker');
+
+            // イオンの移動アニメーション
+            cuIon.classList.add('move-cathode');
+            cuIon.innerHTML = 'Cu'; // 銅になる
+
+            clIon1.classList.add('move-anode-1');
+            clIon1.innerHTML = 'Cl';
+            clIon2.classList.add('move-anode-2');
+            clIon2.innerHTML = 'Cl';
+
+            // 少し遅れて塩素ガスの泡を生成
+            setTimeout(() => {
+                clIon1.innerHTML = 'Cl₂';
+                clIon2.style.opacity = '0'; // 結合して分子になるイメージ
+                
+                // 泡のアニメーション開始
+                bubbleInterval = setInterval(() => {
+                    createBubble(beaker, 40, 60); // 陽極(左側)に泡
+                }, 400);
+
+                // テキスト表示
+                reactionText.innerHTML = `
+                    <span class="text-red-600">陽極(+)：Cl⁻が電子を失い、塩素ガス(Cl₂)が発生！</span><br>
+                    <span class="text-blue-600">陰極(-)：Cu²⁺が電子を受け取り、銅(Cu)が析出！</span>
+                `;
+                reactionText.classList.remove('opacity-0');
+
+            }, 2000);
+        }
+
+        function resetElectrolysis() {
+            isAnimating = false;
+            
+            const btn = document.getElementById('start-btn');
+            btn.classList.remove('opacity-50', 'cursor-not-allowed');
+
+            const cuIon = document.getElementById('ion-cu');
+            const clIon1 = document.getElementById('ion-cl1');
+            const clIon2 = document.getElementById('ion-cl2');
+            const reactionText = document.getElementById('reaction-text');
+
+            // クラスと表示をリセット
+            cuIon.classList.remove('move-cathode');
+            cuIon.innerHTML = 'Cu<sup>2+</sup>';
+
+            clIon1.classList.remove('move-anode-1');
+            clIon1.innerHTML = 'Cl<sup>-</sup>';
+            
+            clIon2.classList.remove('move-anode-2');
+            clIon2.innerHTML = 'Cl<sup>-</sup>';
+            clIon2.style.opacity = '1';
+
+            reactionText.classList.add('opacity-0');
+            setTimeout(() => { reactionText.innerHTML = ''; }, 500);
+
+            // 泡を停止・削除
+            clearInterval(bubbleInterval);
+            const bubbles = document.querySelectorAll('.bubble');
+            bubbles.forEach(b => b.remove());
+        }
+
+        function createBubble(container, minLeft, maxLeft) {
+            const bubble = document.createElement('div');
+            bubble.classList.add('bubble');
+            
+            // サイズをランダムに
+            const size = Math.random() * 8 + 4;
+            bubble.style.width = `${size}px`;
+            bubble.style.height = `${size}px`;
+            
+            // 位置を陽極の周辺にランダムに
+            const left = Math.random() * (maxLeft - minLeft) + minLeft;
+            bubble.style.left = `${left}px`;
+
+            container.appendChild(bubble);
+
+            // アニメーションが終わったら削除
+            setTimeout(() => {
+                bubble.remove();
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
